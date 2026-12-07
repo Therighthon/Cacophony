@@ -1,7 +1,7 @@
 package com.therighthon.cacophony.client;
 
-import com.therighthon.cacophony.CacophonyClientConfig;
 import com.therighthon.cacophony.CacophonyConfig;
+import com.therighthon.cacophony.KoppenClimateClassification;
 import com.therighthon.cacophony.client.ranges.FreshWaterEmergentRanges;
 import com.therighthon.cacophony.client.ranges.GrassRanges;
 import com.therighthon.cacophony.client.ranges.LeavesRanges;
@@ -10,6 +10,7 @@ import com.therighthon.cacophony.client.ranges.SaltMarshRanges;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -17,35 +18,33 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 
 import net.dries007.tfc.client.ClientHelpers;
 import net.dries007.tfc.client.ClimateRenderCache;
-import net.dries007.tfc.client.overworld.SolarCalculator;
 import net.dries007.tfc.common.TFCTags;
 import net.dries007.tfc.util.Helpers;
 import net.dries007.tfc.util.calendar.Calendars;
 import net.dries007.tfc.util.climate.Climate;
-import net.dries007.tfc.util.climate.KoppenClimateClassification;
-import net.dries007.tfc.util.tracker.WeatherHelpers;
 import net.dries007.tfc.world.chunkdata.ChunkData;
 
 public class SoundPlayers
 {
-    public static float WIND_NOISE_THRESHOLD = 0.07f;
-    public static float STRONG_WIND_NOISE_THRESHOLD = 0.6f;
+    public static float WIND_NOISE_THRESHOLD = 0.27f;
+    public static float STRONG_WIND_NOISE_THRESHOLD = 0.8f;
 
     public static void playPlantSound(BlockState state, Level level, BlockPos pos, RandomSource random)
     {
         // Wind sounds have a constant likelihood
-        final float windSq = Climate.get(level).getWind(level, pos).lengthSquared();
+        final float windSq = Climate.model(level).getWindVector(level, pos, Calendars.CLIENT.getCalendarTicks()).lengthSquared();
         final int rInt = random.nextInt(20);
         if (rInt == 0 && windSq > 0.06)
         {
             final Block windBlock = state.getBlock();
             if ((Helpers.isBlock(windBlock, CacophonyTags.Blocks.FRESH_EMERGENT_PLANTS) || Helpers.isBlock(windBlock, TFCTags.Blocks.HALOPHYTE)) || Helpers.isBlock(windBlock, CacophonyTags.Blocks.TALL_GRASS))
             {
-                if (Climate.get(level).getWind(level, pos).lengthSquared() > STRONG_WIND_NOISE_THRESHOLD && random.nextInt(2) == 0)
+                if (windSq > STRONG_WIND_NOISE_THRESHOLD && random.nextInt(2) == 0)
                 {
                     playLocalSound(level, pos, Sounds.WIND_IN_GRASS_STRONG, Mth.clampedMap(windSq, 0.07f, 0.2f, 0.05f, 0.7f), Mth.lerp(Mth.clamp(windSq, WIND_NOISE_THRESHOLD, STRONG_WIND_NOISE_THRESHOLD), 0.8f, 1.2f), false);
                 }
@@ -95,10 +94,10 @@ public class SoundPlayers
     public static void playLeafSound(BlockState state, Level level, BlockPos pos, RandomSource random)
     {
         // Wind sounds have a constant likelihood
-        final float windSq = Climate.get(level).getWind(level, pos).lengthSquared();
+        final float windSq = Climate.model(level).getWindVector(level, pos, Calendars.CLIENT.getCalendarTicks()).lengthSquared();
         if (random.nextInt(20) == 0 && windSq > WIND_NOISE_THRESHOLD)
         {
-            if (Climate.get(level).getWind(level, pos).lengthSquared() > STRONG_WIND_NOISE_THRESHOLD && random.nextInt(2) == 0)
+            if (windSq > STRONG_WIND_NOISE_THRESHOLD && random.nextInt(2) == 0)
             {
                 playLocalSound(level, pos, Sounds.LEAVES_IN_WIND_STRONG, Mth.clampedMap(windSq, 0.07f, 0.2f, 0.05f, 0.7f), Mth.lerp(Mth.clamp(windSq, WIND_NOISE_THRESHOLD, STRONG_WIND_NOISE_THRESHOLD), 0.8f, 1.2f), false);
             }
@@ -163,16 +162,15 @@ public class SoundPlayers
                         if ((timeOfYear > start && timeOfYear < end) || (start > end && (timeOfYear < end || timeOfYear < start)))
                         {
                             // Check current weather
-                            Biome.Precipitation precipitation = WeatherHelpers.getPrecipitationAt(level, pos, Biome.Precipitation.NONE);
+                            Biome.Precipitation precipitation = level.isRainingAt(pos) ? (ClimateRenderCache.INSTANCE.getTemperature() < 0 ? Biome.Precipitation.SNOW : Biome.Precipitation.RAIN) : Biome.Precipitation.NONE;
 
                             // And forest density
                             if (species.validWeathers().contains(precipitation) && species.isValidForest(ChunkData.get(level, pos).getForestType()))
                             {
                                 // Finally, check climate
-                                final float rain = ClimateRenderCache.INSTANCE.getAverageRainfall();
+                                final float rain = ClimateRenderCache.INSTANCE.getRainfall();
                                 final float temp = ClimateRenderCache.INSTANCE.getAverageTemperature();
-                                final float var = ClimateRenderCache.INSTANCE.getRainVariance();
-                                final KoppenClimateClassification koppen = KoppenClimateClassification.classify(temp, rain, var, SolarCalculator.getInNorthernHemisphere(pos, level));
+                                final KoppenClimateClassification koppen = KoppenClimateClassification.classify(temp, rain);
 
                                 for (KoppenClimateClassification k : species.validClimates())
                                 {
@@ -212,17 +210,17 @@ public class SoundPlayers
         return null;
     }
 
-    public static void playLocalSound(Level level, BlockPos pos, Sounds.Id sound)
+    public static void playLocalSound(Level level, BlockPos pos, RegistryObject<SoundEvent> sound)
     {
         playLocalSound(level, pos, sound, 0.33f, 1f, false);
     }
 
-    public static void playLocalSound(Level level, BlockPos pos, Sounds.Id sound, float volume)
+    public static void playLocalSound(Level level, BlockPos pos, RegistryObject<SoundEvent> sound, float volume)
     {
         playLocalSound(level, pos, sound, volume, 1f, false);
     }
 
-    public static void playLocalSound(Level level, BlockPos pos, Sounds.Id sound, float volume, float pitch, boolean distanceDelay)
+    public static void playLocalSound(Level level, BlockPos pos, RegistryObject<SoundEvent> sound, float volume, float pitch, boolean distanceDelay)
     {
         level.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), sound.get(), SoundSource.AMBIENT, volume * CacophonyConfig.CLIENT.ambientSoundsScale.get().floatValue(), pitch, distanceDelay);
     }

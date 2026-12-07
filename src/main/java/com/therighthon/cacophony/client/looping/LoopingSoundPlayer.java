@@ -4,8 +4,8 @@ import com.therighthon.cacophony.client.Sounds;
 import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.sounds.SoundSource;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import net.dries007.tfc.client.ClientHelpers;
 
@@ -21,7 +21,7 @@ public class LoopingSoundPlayer
     }
 
     @SubscribeEvent
-    public void onClientTick(ClientTickEvent.Post event)
+    public void onClientTick(TickEvent.ClientTickEvent event)
     {
         if (ClientHelpers.getLevel() != null && !Minecraft.getInstance().isPaused())
         {

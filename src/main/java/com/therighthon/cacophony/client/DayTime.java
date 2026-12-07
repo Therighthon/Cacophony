@@ -2,8 +2,6 @@ package com.therighthon.cacophony.client;
 
 import net.minecraft.util.RandomSource;
 
-import net.dries007.tfc.client.ClimateRenderCache;
-import net.dries007.tfc.client.overworld.SolarCalculator;
 import net.dries007.tfc.util.calendar.Calendars;
 
 public enum DayTime
@@ -22,7 +20,7 @@ public enum DayTime
 
     public static DayTime getFuzzyDaytime(int z, RandomSource random)
     {
-        int dayTime = SolarCalculator.getSunBasedDayTime(z, ClimateRenderCache.INSTANCE.getHemisphereScale(), Calendars.CLIENT.getCalendarFractionOfYear(), Calendars.CLIENT.getCalendarFractionOfDay());
+        long dayTime = Calendars.CLIENT.getCalendarDayTime();
         dayTime = (dayTime + random.nextInt(1000) - 500);
         if (dayTime > 24_000)
         {

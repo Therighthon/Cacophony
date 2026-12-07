@@ -3,25 +3,25 @@ package com.therighthon.cacophony;
 import com.google.common.base.CaseFormat;
 import java.util.Locale;
 import java.util.Objects;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * This class is copied wholesale from TerraFirmaCraft, and modified as needed for this mod
  *
- * Provides access to the {@link ModConfigSpec} as part of the config object, which avoids accesses to the config (which are by far
+ * Provides access to the {@link net.minecraftforge.common.ForgeConfigSpec} as part of the config object, which avoids accesses to the config (which are by far
  * the most common), having to unwrap the pair every time.
  */
 public abstract class BaseConfig
 {
-    private @Nullable ModConfigSpec spec;
+    private @Nullable ForgeConfigSpec spec;
 
-    public final void updateSpec(ModConfigSpec spec)
+    public final void updateSpec(ForgeConfigSpec spec)
     {
         this.spec = spec;
     }
 
-    public final ModConfigSpec spec()
+    public final ForgeConfigSpec spec()
     {
         return Objects.requireNonNull(spec);
     }

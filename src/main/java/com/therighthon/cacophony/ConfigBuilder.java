@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
  * This class is copied wholesale from TerraFirmaCraft, and modified as needed for this mod
@@ -20,12 +20,12 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public class ConfigBuilder
 {
-    private final ModConfigSpec.Builder builder;
+    private final ForgeConfigSpec.Builder builder;
     private final ConfigBuilder.Factory factory;
     private final String translationKeyPrefix;
     private boolean emptyLineAdded;
 
-    public ConfigBuilder(ModConfigSpec.Builder builder, ConfigBuilder.Factory factory, String translationKeyPrefix)
+    public ConfigBuilder(ForgeConfigSpec.Builder builder, ConfigBuilder.Factory factory, String translationKeyPrefix)
     {
         this.builder = builder;
         this.factory = factory;
@@ -110,14 +110,7 @@ public class ConfigBuilder
         return factory.create(begin(path).defineEnum(path, value));
     }
 
-    // List<? extends String> is stupid, just force the types here to work
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    public Supplier<List<String>> define(String path, List<String> value, Predicate<String> predicate)
-    {
-        return (Supplier) factory.create(begin(path).defineListAllowEmpty(path, new ArrayList<>(value), String::new, o -> o instanceof String s && predicate.test(s)));
-    }
-
-    private ModConfigSpec.Builder begin(String path)
+    private ForgeConfigSpec.Builder begin(String path)
     {
         builder.translation("cacophony.config." + translationKeyPrefix + "." + path);
         emptyLineAdded = false;
@@ -126,10 +119,10 @@ public class ConfigBuilder
 
     public interface Factory
     {
-        <T, V extends ModConfigSpec.ConfigValue<T>> Supplier<T> create(V value);
+        <T, V extends ForgeConfigSpec.ConfigValue<T>> Supplier<T> create(V value);
     }
 
-    public record ClientValue<T>(ModConfigSpec.ConfigValue<T> value) implements Supplier<T>
+    public record ClientValue<T>(ForgeConfigSpec.ConfigValue<T> value) implements Supplier<T>
     {
         @Override
         public T get()

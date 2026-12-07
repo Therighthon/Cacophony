@@ -1,15 +1,15 @@
 package com.therighthon.cacophony.client.ranges;
 
 import com.therighthon.cacophony.client.DayTime;
-import com.therighthon.cacophony.client.Sounds;
+import com.therighthon.cacophony.KoppenClimateClassification;
 import java.util.List;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraftforge.registries.RegistryObject;
 
-import net.dries007.tfc.util.climate.KoppenClimateClassification;
 import net.dries007.tfc.world.chunkdata.ForestType;
 
 public interface RegistryRange extends StringRepresentable
@@ -20,7 +20,7 @@ public interface RegistryRange extends StringRepresentable
 
     List<Biome.Precipitation> validWeathers();
 
-    Sounds.Id sound();
+    RegistryObject<SoundEvent> sound();
 
     float startYearFraction();
 

@@ -2,9 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.therighthon.cacophony.mixin",
-  "injectors": {
-    "defaultRequire": 1
-  },
+  "compatibilityLevel": "JAVA_17",
   "mixins": [
     "PlantBlockMixin",
     "TFCLeavesBlockMixin",
@@ -12,5 +10,8 @@
   ],
   "client": [
   ],
-  "refmap": "afc.refmap.json"
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "cacophony.refmap.json"
 }

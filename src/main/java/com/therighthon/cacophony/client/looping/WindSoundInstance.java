@@ -16,7 +16,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.CollisionContext;
 
 import net.dries007.tfc.client.ClientHelpers;
 import net.dries007.tfc.util.calendar.Calendars;
@@ -45,7 +44,7 @@ public class WindSoundInstance extends AbstractTickableSoundInstance
         final Player player = ClientHelpers.getPlayer();
         if (level != null && player != null)
         {
-            final Vec2 wind = Climate.get(level).getWind(level, player.blockPosition());
+            final Vec2 wind = Climate.model(level).getWindVector(level, player.blockPosition(), Calendars.CLIENT.getCalendarTicks()).negated();
             final float windSq = wind.lengthSquared();
 
             if (windSq > WIND_NOISE_THRESHOLD)
@@ -78,7 +77,7 @@ public class WindSoundInstance extends AbstractTickableSoundInstance
     // https://github.com/Nyonyix/Thermia/blob/1.21.1/src/main/java/com/nyonyix/thermia/util/BlockSearch.java
     public static float getWindOcclusion(Level level, BlockPos playerPos)
     {
-        Vec2 windVector = Climate.get(level).getWind(level, playerPos);
+        Vec2 windVector = Climate.model(level).getWindVector(level, playerPos, Calendars.CLIENT.getCalendarTicks());
 
         float direction = (float) Math.atan2(windVector.y, windVector.x);
         float directionX = -(float) Math.cos(direction);
@@ -99,7 +98,7 @@ public class WindSoundInstance extends AbstractTickableSoundInstance
                 Vec3 startVec = Vec3.atCenterOf(pos.above());
                 Vec3 endVec = startVec.add(directionX * distance, 0, directionZ * distance);
 
-                ClipContext context = new ClipContext(startVec, endVec, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, CollisionContext.empty());
+                ClipContext context = new ClipContext(startVec, endVec, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY, null);
                 BlockHitResult hit = level.clip(context);
 
                 if (hit.getType() != HitResult.Type.MISS)

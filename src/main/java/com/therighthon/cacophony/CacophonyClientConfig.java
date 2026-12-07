@@ -1,7 +1,6 @@
 package com.therighthon.cacophony;
 
 import com.therighthon.cacophony.client.DayTime;
-import com.therighthon.cacophony.client.Sounds;
 import com.therighthon.cacophony.client.ranges.FreshWaterEmergentRanges;
 import com.therighthon.cacophony.client.ranges.GrassRanges;
 import com.therighthon.cacophony.client.ranges.LeavesRanges;
@@ -44,50 +43,50 @@ public class CacophonyClientConfig extends BaseConfig
         ambientSoundsScale = builder.comment("Scale all sounds in Cacophony, without affecting ambient sounds added by Vanilla or other mods").define("ambientSoundsScale", 0.7, 0.0, 1.0);
         windSoundsScale = builder.comment("Scale wind sounds in Cacophony, without affecting other ambient sounds").define("windSoundsScale", 0.7, 0.0, 1.0);
 
-        dayTimeSoundRarities = Helpers.mapOf(DayTime.class, type -> builder.comment("Rarity modifier for sounds at this time of day. 1/n chance of playing. 0 to disable.".formatted(getUserFriendlyName(type)))
+        dayTimeSoundRarities = Helpers.mapOfKeys(DayTime.class, type -> builder.comment("Rarity modifier for sounds at this time of day. 1/n chance of playing. 0 to disable.".formatted(getUserFriendlyName(type)))
             .define(getConfigName(type, "SoundRarity"), type.defaultRarity(), 0, 100));
 
         builder.swap("freshwater_rarities");
-        freshwaterSoundRarities = Helpers.mapOf(FreshWaterEmergentRanges.class, type -> builder.comment("Rarity modifier for sounds of this animal. 1/n chance of playing. 0 to disable. Note that seasonal/migratory animals may have multiple entries.".formatted(getUserFriendlyName(type)))
+        freshwaterSoundRarities = Helpers.mapOfKeys(FreshWaterEmergentRanges.class, type -> builder.comment("Rarity modifier for sounds of this animal. 1/n chance of playing. 0 to disable. Note that seasonal/migratory animals may have multiple entries.".formatted(getUserFriendlyName(type)))
             .define(getConfigName(type, "SoundRarity"), type.defaultRarity(), 0, 100));
         builder.swap("freshwater_volumes");
-        freshwaterSoundVolumes = Helpers.mapOf(FreshWaterEmergentRanges.class, type -> builder.comment("Volume modifier for sounds of this animal, as a percentage. 0 to mute.".formatted(getUserFriendlyName(type)))
+        freshwaterSoundVolumes = Helpers.mapOfKeys(FreshWaterEmergentRanges.class, type -> builder.comment("Volume modifier for sounds of this animal, as a percentage. 0 to mute.".formatted(getUserFriendlyName(type)))
             .define(getConfigName(type, "SoundVolume"), 50, 0, 100));
 
         builder.swap("grass_rarities");
-        grassSoundRarities = Helpers.mapOf(GrassRanges.class, type -> builder.comment("Rarity modifier for sounds of this animal. 1/n chance of playing. 0 to disable. Note that seasonal/migratory animals may have multiple entries.".formatted(getUserFriendlyName(type)))
+        grassSoundRarities = Helpers.mapOfKeys(GrassRanges.class, type -> builder.comment("Rarity modifier for sounds of this animal. 1/n chance of playing. 0 to disable. Note that seasonal/migratory animals may have multiple entries.".formatted(getUserFriendlyName(type)))
             .define(getConfigName(type, "SoundRarity"), type.defaultRarity(), 0, 100)); builder.swap("grass_rarities");
         builder.swap("grass_volumes");
-        grassSoundVolumes = Helpers.mapOf(GrassRanges.class, type -> builder.comment("Volume modifier for sounds of this animal, as a percentage. 0 to mute.".formatted(getUserFriendlyName(type)))
+        grassSoundVolumes = Helpers.mapOfKeys(GrassRanges.class, type -> builder.comment("Volume modifier for sounds of this animal, as a percentage. 0 to mute.".formatted(getUserFriendlyName(type)))
             .define(getConfigName(type, "SoundVolume"), 50, 0, 100));
 
 
         builder.swap("leaves_rarities");
-        leavesSoundRarities = Helpers.mapOf(LeavesRanges.class, type -> builder.comment("Rarity modifier for sounds of this animal. 1/n chance of playing. 0 to disable. Note that seasonal/migratory animals may have multiple entries.".formatted(getUserFriendlyName(type)))
+        leavesSoundRarities = Helpers.mapOfKeys(LeavesRanges.class, type -> builder.comment("Rarity modifier for sounds of this animal. 1/n chance of playing. 0 to disable. Note that seasonal/migratory animals may have multiple entries.".formatted(getUserFriendlyName(type)))
             .define(getConfigName(type, "SoundRarity"), type.defaultRarity(), 0, 100));
         builder.swap("leaves_volumes");
-        leavesSoundVolumes = Helpers.mapOf(LeavesRanges.class, type -> builder.comment("Volume modifier for sounds of this animal, as a percentage. 0 to mute.".formatted(getUserFriendlyName(type)))
+        leavesSoundVolumes = Helpers.mapOfKeys(LeavesRanges.class, type -> builder.comment("Volume modifier for sounds of this animal, as a percentage. 0 to mute.".formatted(getUserFriendlyName(type)))
             .define(getConfigName(type, "SoundVolume"), 50, 0, 100));
 
         builder.swap("salt_marsh_rarities");
-        saltmarshSoundRarities = Helpers.mapOf(SaltMarshRanges.class, type -> builder.comment("Rarity modifier for sounds of this animal. 1/n chance of playing. 0 to disable. Note that seasonal/migratory animals may have multiple entries.".formatted(getUserFriendlyName(type)))
+        saltmarshSoundRarities = Helpers.mapOfKeys(SaltMarshRanges.class, type -> builder.comment("Rarity modifier for sounds of this animal. 1/n chance of playing. 0 to disable. Note that seasonal/migratory animals may have multiple entries.".formatted(getUserFriendlyName(type)))
             .define(getConfigName(type, "SoundRarity"), type.defaultRarity(), 0, 100));
         builder.swap("salt_marsh_volumes");
-        saltmarshSoundVolumes = Helpers.mapOf(SaltMarshRanges.class, type -> builder.comment("Volume modifier for sounds of this animal, as a percentage. 0 to mute.".formatted(getUserFriendlyName(type)))
+        saltmarshSoundVolumes = Helpers.mapOfKeys(SaltMarshRanges.class, type -> builder.comment("Volume modifier for sounds of this animal, as a percentage. 0 to mute.".formatted(getUserFriendlyName(type)))
             .define(getConfigName(type, "SoundVolume"), 50, 0, 100));
 
         builder.swap("shore_rarities");
-        shoreSoundRarities = Helpers.mapOf(ShoreRanges.class, type -> builder.comment("Rarity modifier for sounds of this animal. 1/n chance of playing. 0 to disable. Note that seasonal/migratory animals may have multiple entries.".formatted(getUserFriendlyName(type)))
+        shoreSoundRarities = Helpers.mapOfKeys(ShoreRanges.class, type -> builder.comment("Rarity modifier for sounds of this animal. 1/n chance of playing. 0 to disable. Note that seasonal/migratory animals may have multiple entries.".formatted(getUserFriendlyName(type)))
             .define(getConfigName(type, "SoundRarity"), type.defaultRarity(), 0, 100));
         builder.swap("shore_volumes");
-        shoreSoundVolumes = Helpers.mapOf(ShoreRanges.class, type -> builder.comment("Volume modifier for sounds of this animal, as a percentage. 0 to mute.".formatted(getUserFriendlyName(type)))
+        shoreSoundVolumes = Helpers.mapOfKeys(ShoreRanges.class, type -> builder.comment("Volume modifier for sounds of this animal, as a percentage. 0 to mute.".formatted(getUserFriendlyName(type)))
             .define(getConfigName(type, "SoundVolume"), 50, 0, 100));
 
         builder.swap("snow_rarities");
-        snowSoundRarities = Helpers.mapOf(SnowRanges.class, type -> builder.comment("Rarity modifier for sounds of this animal. 1/n chance of playing. 0 to disable. Note that seasonal/migratory animals may have multiple entries.".formatted(getUserFriendlyName(type)))
+        snowSoundRarities = Helpers.mapOfKeys(SnowRanges.class, type -> builder.comment("Rarity modifier for sounds of this animal. 1/n chance of playing. 0 to disable. Note that seasonal/migratory animals may have multiple entries.".formatted(getUserFriendlyName(type)))
         .define(getConfigName(type, "SoundRarity"), type.defaultRarity(), 0, 100));
         builder.swap("snow_volumes");
-        snowSoundVolumes = Helpers.mapOf(SnowRanges.class, type -> builder.comment("Volume modifier for sounds of this animal, as a percentage. 0 to mute.".formatted(getUserFriendlyName(type)))
+        snowSoundVolumes = Helpers.mapOfKeys(SnowRanges.class, type -> builder.comment("Volume modifier for sounds of this animal, as a percentage. 0 to mute.".formatted(getUserFriendlyName(type)))
             .define(getConfigName(type, "SoundVolume"), 50, 0, 100));
 
         builder.pop();

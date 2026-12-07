@@ -19,6 +19,7 @@ public class CacophonyTags
         public static final TagKey<Block> TALL_GRASS = blockTag("tall_grasses");
         public static final TagKey<Block> DRY_PLANTS = blockTag("dry_plants");
         public static final TagKey<Block> CACTI = blockTag("cacti");
+        public static final TagKey<Block> MUD = blockTag("mud");
 
         public static final TagKey<Block> ICE = mcTag("ice");
     }
@@ -34,12 +35,12 @@ public class CacophonyTags
 
     private static TagKey<Block> blockTag(String name)
     {
-        return TagKey.create(Registries.BLOCK, Helpers.identifier(name));
+        return TagKey.create(Registries.BLOCK, CacophonyHelpers.identifier(name));
     }
 
     private static TagKey<Biome> biomeTag(String name)
     {
-        return TagKey.create(Registries.BIOME, Helpers.identifier(name));
+        return TagKey.create(Registries.BIOME, CacophonyHelpers.identifier(name));
     }
 
     private static TagKey<Block> mcTag(String name)

@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.IceBlock;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.Tags;
+import net.minecraftforge.common.Tags;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -48,7 +48,7 @@ abstract class BlockMixin
             {
                 SoundPlayers.playSoundFromRange(state, level, pos, random, SnowRanges.values());
             }
-            else if (rInt < 5 && (Helpers.isFluid(state.getFluidState(), TFCTags.Fluids.ANY_INFINITE_WATER) || Helpers.isBlock(block, Tags.Blocks.SANDS) || Helpers.isBlock(block, Tags.Blocks.GRAVELS) || Helpers.isBlock(block, TFCTags.Blocks.MUD)))
+            else if (rInt < 5 && (Helpers.isFluid(state.getFluidState(), TFCTags.Fluids.ANY_INFINITE_WATER) || Helpers.isBlock(block, Tags.Blocks.SAND) || Helpers.isBlock(block, Tags.Blocks.GRAVEL) || Helpers.isBlock(block, CacophonyTags.Blocks.MUD)))
             {
                 SoundPlayers.playSoundFromRange(state, level, pos.above(25), random, ShoreRanges.values());
             }

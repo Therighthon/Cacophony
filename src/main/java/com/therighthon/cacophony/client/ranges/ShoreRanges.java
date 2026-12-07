@@ -1,10 +1,12 @@
 package com.therighthon.cacophony.client.ranges;
 
 import com.therighthon.cacophony.CacophonyConfig;
+import com.therighthon.cacophony.KoppenClimateClassification;
 import com.therighthon.cacophony.client.DayTime;
 import com.therighthon.cacophony.client.Noise1D;
 import com.therighthon.cacophony.client.Sounds;
 import com.therighthon.cacophony.client.CacophonyTags;
+import com.therighthon.cacophony.client.Tags;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.core.Holder;
@@ -12,9 +14,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
-import net.neoforged.neoforge.common.Tags;
+import net.minecraftforge.registries.RegistryObject;
 
-import net.dries007.tfc.util.climate.KoppenClimateClassification;
 import net.dries007.tfc.world.chunkdata.ForestType;
 
 public enum ShoreRanges implements RegistryRange
@@ -67,7 +68,7 @@ public enum ShoreRanges implements RegistryRange
     YELLOW_LEGGED_GULL(Sounds.YELLOW_LEGGED_GULL,1, new Noise1D(17045, 10, 300), List.of(Tags.Biomes.IS_BEACH, CacophonyTags.Biomes.IS_SALT_MARSH, CacophonyTags.Biomes.IS_OCEANIC_MOUNTAINS, CacophonyTags.Biomes.IS_ISOLATED_ISLAND), List.of(DayTime.DAY), List.of(Biome.Precipitation.NONE), List.of(KoppenClimateClassification.CSA, KoppenClimateClassification.CSB, KoppenClimateClassification.CSC, KoppenClimateClassification.CFA, KoppenClimateClassification.CFB, KoppenClimateClassification.CFC, KoppenClimateClassification.BWH, KoppenClimateClassification.BSH, KoppenClimateClassification.BWK, KoppenClimateClassification.BSK), 0f, 1f, 83, 200, 20, 0.5f);
 
     private final String serializedName;
-    final Sounds.Id sound;
+    final RegistryObject<SoundEvent> sound;
     final List<DayTime> times;
     final List<Biome.Precipitation> weathers;
     final List<KoppenClimateClassification> climates;
@@ -76,7 +77,7 @@ public enum ShoreRanges implements RegistryRange
     final int minElevation, maxElevation, chance, minDistance;
     final Noise1D weight;
 
-    ShoreRanges(Sounds.Id sound, int chance, Noise1D weight, List<TagKey<Biome>> biomes, List<DayTime> times, List<Biome.Precipitation> weathers, List<KoppenClimateClassification> climates, float startYearFraction, float endYearFraction, int minElevation, int maxElevation, int minDistance, float volumeVariance)
+    ShoreRanges(RegistryObject<SoundEvent> sound, int chance, Noise1D weight, List<TagKey<Biome>> biomes, List<DayTime> times, List<Biome.Precipitation> weathers, List<KoppenClimateClassification> climates, float startYearFraction, float endYearFraction, int minElevation, int maxElevation, int minDistance, float volumeVariance)
     {
         this.serializedName = name().toLowerCase(Locale.ROOT);
         this.sound = sound;
@@ -113,7 +114,7 @@ public enum ShoreRanges implements RegistryRange
     }
 
     @Override
-    public Sounds.Id sound()
+    public RegistryObject<SoundEvent> sound()
     {
         return sound;
     }

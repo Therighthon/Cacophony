@@ -4,34 +4,34 @@ import com.mojang.logging.LogUtils;
 import com.therighthon.cacophony.client.Sounds;
 import com.therighthon.cacophony.client.looping.LoopingSoundPlayer;
 import net.minecraft.client.Minecraft;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
-// The value here should match an entry in the META-INF/neoforge.mods.toml file
-@Mod(value = Cacophony.MOD_ID, dist = Dist.CLIENT)
-public class Cacophony
+import static net.minecraftforge.common.MinecraftForge.*;
+import static net.minecraftforge.fml.loading.FMLEnvironment.*;
+
+// The value here should match an entry in the META-INF/mods.toml file
+@Mod(value = Cacophony.MOD_ID)
+public final class Cacophony
 {
     public static final String MOD_ID = "cacophony";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public Cacophony(ModContainer modContainer, IEventBus modBus)
+    public Cacophony()
     {
-        if (FMLEnvironment.dist == Dist.CLIENT)
+        if (dist == Dist.CLIENT)
         {
+            final IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+
             LOGGER.info("CACOPHONY CLIENT SETUP");
-            NeoForge.EVENT_BUS.register(new LoopingSoundPlayer(Minecraft.getInstance()));
-            Sounds.SOUNDS.register(modBus);
-            modContainer.registerConfig(ModConfig.Type.CLIENT, CacophonyConfig.CLIENT.spec());
-            modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+            EVENT_BUS.register(new LoopingSoundPlayer(Minecraft.getInstance()));
+            Sounds.SOUNDS.register(bus);
+
+            CacophonyConfig.init();
+//            modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         }
     }
 

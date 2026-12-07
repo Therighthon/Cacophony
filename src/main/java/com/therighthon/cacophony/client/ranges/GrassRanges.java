@@ -1,7 +1,8 @@
 package com.therighthon.cacophony.client.ranges;
 
-import com.therighthon.cacophony.CacophonyClientConfig;
 import com.therighthon.cacophony.CacophonyConfig;
+import com.therighthon.cacophony.KoppenClimateClassification;
+import com.therighthon.cacophony.client.CacophonyHelpers;
 import com.therighthon.cacophony.client.DayTime;
 import com.therighthon.cacophony.client.Noise1D;
 import com.therighthon.cacophony.client.Sounds;
@@ -10,8 +11,8 @@ import java.util.Locale;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraftforge.registries.RegistryObject;
 
-import net.dries007.tfc.util.climate.KoppenClimateClassification;
 import net.dries007.tfc.world.chunkdata.ForestType;
 
 public enum GrassRanges implements RegistryRange
@@ -72,7 +73,7 @@ public enum GrassRanges implements RegistryRange
     SNOW_BUNTING_WINTER(Sounds.SNOW_BUNTING, 3, new Noise1D(32053, 10, 300), List.of(DayTime.DAWN, DayTime.DAY, DayTime.DUSK), List.of(Biome.Precipitation.NONE), List.of(KoppenClimateClassification.DFA, KoppenClimateClassification.DFB, KoppenClimateClassification.DFC, KoppenClimateClassification.DFD, KoppenClimateClassification.DWA, KoppenClimateClassification.DWB, KoppenClimateClassification.DWC, KoppenClimateClassification.DWD), 0.75f, 0.333333333333333f, 60, 200, 0, 4, 18, 0.5f);
 
     private final String serializedName;
-    final Sounds.Id sound;
+    final RegistryObject<SoundEvent> sound;
     final List<DayTime> times;
     final List<Biome.Precipitation> weathers;
     final List<KoppenClimateClassification> climates;
@@ -80,7 +81,7 @@ public enum GrassRanges implements RegistryRange
     final int minElevation, maxElevation, chance, minForest, maxForest, minDistance;
     final Noise1D weight;
 
-    GrassRanges(Sounds.Id sound, int chance, Noise1D weight, List<DayTime> times, List<Biome.Precipitation> weathers, List<KoppenClimateClassification> climates, float startYearFraction, float endYearFraction, int minElevation, int maxElevation, int minForest, int maxForest, int minDistance, float volumeVariance)
+    GrassRanges(RegistryObject<SoundEvent> sound, int chance, Noise1D weight, List<DayTime> times, List<Biome.Precipitation> weathers, List<KoppenClimateClassification> climates, float startYearFraction, float endYearFraction, int minElevation, int maxElevation, int minForest, int maxForest, int minDistance, float volumeVariance)
     {
         this.serializedName = name().toLowerCase(Locale.ROOT);
         this.sound = sound;
@@ -118,7 +119,7 @@ public enum GrassRanges implements RegistryRange
     }
 
     @Override
-    public Sounds.Id sound()
+    public RegistryObject<SoundEvent> sound()
     {
         return sound;
     }
@@ -189,8 +190,7 @@ public enum GrassRanges implements RegistryRange
     @Override
     public boolean isValidForest(ForestType forest)
     {
-        final int density = forest.getDensity();
-        return density <= maxForest && density >= minForest;
+        return CacophonyHelpers.isValidForest(forest, minForest, maxForest);
     }
 
     @Override

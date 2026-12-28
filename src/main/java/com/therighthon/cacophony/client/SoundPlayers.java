@@ -31,7 +31,7 @@ import net.dries007.tfc.world.chunkdata.ChunkData;
 
 public class SoundPlayers
 {
-    public static float WIND_NOISE_THRESHOLD = 0.27f;
+    public static float WIND_NOISE_THRESHOLD = 0.22f;
     public static float STRONG_WIND_NOISE_THRESHOLD = 0.8f;
 
     public static void playPlantSound(BlockState state, Level level, BlockPos pos, RandomSource random)

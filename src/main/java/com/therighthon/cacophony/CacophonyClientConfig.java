@@ -41,7 +41,7 @@ public class CacophonyClientConfig extends BaseConfig
         builder.push("general");
 
         ambientSoundsScale = builder.comment("Scale all sounds in Cacophony, without affecting ambient sounds added by Vanilla or other mods").define("ambientSoundsScale", 0.7, 0.0, 1.0);
-        windSoundsScale = builder.comment("Scale wind sounds in Cacophony, without affecting other ambient sounds").define("windSoundsScale", 0.7, 0.0, 1.0);
+        windSoundsScale = builder.comment("Scale wind sounds in Cacophony, without affecting other ambient sounds").define("windSoundsScale", 0.0, 0.0, 1.0);
 
         dayTimeSoundRarities = Helpers.mapOfKeys(DayTime.class, type -> builder.comment("Rarity modifier for sounds at this time of day. 1/n chance of playing. 0 to disable.".formatted(getUserFriendlyName(type)))
             .define(getConfigName(type, "SoundRarity"), type.defaultRarity(), 0, 100));

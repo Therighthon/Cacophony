@@ -84,7 +84,7 @@ minecraft {
 
     runs {
         all {
-//            arg "-mixin.config=cacophony.mixins.json"
+            arg "-mixin.config=cacophony.mixins.json"
 
             property 'forge.logging.console.level', 'debug'
 

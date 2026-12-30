@@ -2,6 +2,7 @@ package com.therighthon.cacophony.client.ranges;
 
 import com.therighthon.cacophony.CacophonyConfig;
 import com.therighthon.cacophony.KoppenClimateClassification;
+import com.therighthon.cacophony.client.CacophonyHelpers;
 import com.therighthon.cacophony.client.DayTime;
 import com.therighthon.cacophony.client.Noise1D;
 import com.therighthon.cacophony.client.Sounds;
@@ -16,6 +17,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraftforge.registries.RegistryObject;
 
+import net.dries007.tfc.world.biome.BiomeExtension;
 import net.dries007.tfc.world.chunkdata.ForestType;
 
 public enum ShoreRanges implements RegistryRange
@@ -185,12 +187,20 @@ public enum ShoreRanges implements RegistryRange
     @Override
     public boolean isValidBiome(Holder<Biome> biome)
     {
-        boolean ret = false;
         for (TagKey<Biome> tag : this.biomes)
         {
-            ret |= biome.is(tag);
+            // We check tags so that a datapack can still theoretically override this behavior
+            if (biome.is(tag))
+            {
+                return true;
+            }
+            // Then we call this monstrosity, which takes tags as an input purely so I can keep using one spreadsheet between two versions
+            else if (CacophonyHelpers.isBiome(biome, tag))
+            {
+                return true;
+            }
         }
-        return ret;
+        return false;
     }
 
     @Override

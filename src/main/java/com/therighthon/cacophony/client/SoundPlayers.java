@@ -2,6 +2,7 @@ package com.therighthon.cacophony.client;
 
 import com.therighthon.cacophony.CacophonyConfig;
 import com.therighthon.cacophony.KoppenClimateClassification;
+import com.therighthon.cacophony.PlantType;
 import com.therighthon.cacophony.client.ranges.FreshWaterEmergentRanges;
 import com.therighthon.cacophony.client.ranges.GrassRanges;
 import com.therighthon.cacophony.client.ranges.LeavesRanges;
@@ -41,8 +42,7 @@ public class SoundPlayers
         final int rInt = random.nextInt(20);
         if (rInt == 0 && windSq > 0.06)
         {
-            final Block windBlock = state.getBlock();
-            if ((Helpers.isBlock(windBlock, CacophonyTags.Blocks.FRESH_EMERGENT_PLANTS) || Helpers.isBlock(windBlock, TFCTags.Blocks.HALOPHYTE)) || Helpers.isBlock(windBlock, CacophonyTags.Blocks.TALL_GRASS))
+            if ((CacophonyHelpers.isPlant(state, PlantType.FRESH_EMERGENT_PLANTS) || CacophonyHelpers.isPlant(state, PlantType.HALOPHYTE)) || CacophonyHelpers.isPlant(state, PlantType.TALL_GRASS))
             {
                 if (windSq > STRONG_WIND_NOISE_THRESHOLD && random.nextInt(2) == 0)
                 {
@@ -57,17 +57,16 @@ public class SoundPlayers
         else
         {
             // If no wind sound, check blocks
-            final Block block = state.getBlock();
             final RegistryRange[] ranges;
-            if (rInt < 8 && (Helpers.isBlock(block, CacophonyTags.Blocks.FRESH_EMERGENT_PLANTS) || Helpers.isBlock(block, CacophonyTags.Blocks.FRESH_FLOATING_PLANTS)))
+            if (rInt < 8 && (CacophonyHelpers.isPlant(state, PlantType.FRESH_EMERGENT_PLANTS) || CacophonyHelpers.isPlant(state, PlantType.FRESH_FLOATING_PLANTS)))
             {
                 ranges = FreshWaterEmergentRanges.values();
             }
-            else if ((Helpers.isBlock(block, CacophonyTags.Blocks.TALL_GRASS) || Helpers.isBlock(block, CacophonyTags.Blocks.DRY_PLANTS) || Helpers.isBlock(block, CacophonyTags.Blocks.CACTI)))
+            else if ((CacophonyHelpers.isPlant(state, PlantType.TALL_GRASS) || CacophonyHelpers.isPlant(state, PlantType.DRY_PLANTS) || CacophonyHelpers.isPlant(state, PlantType.CACTI)))
             {
                 ranges = GrassRanges.values();
             }
-            else if (rInt < 8 && (Helpers.isBlock(block, TFCTags.Blocks.HALOPHYTE)))
+            else if (rInt < 8 && (CacophonyHelpers.isPlant(state, PlantType.HALOPHYTE)))
             {
                 // Not using salty floating plants as those are also on beaches
                 ranges = SaltMarshRanges.values();

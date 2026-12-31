@@ -51,9 +51,9 @@ public class CacophonyHelpers
     public static boolean isPlant(BlockState input, PlantType plantType)
     {
         boolean ret = false;
-        for(Plant compare : plantType.getPlants())
+        for(Holder<Block> compare : plantType.getPlants())
         {
-            ret |= Helpers.isBlock(input, compare.get);
+            ret |= Helpers.isBlock(input, compare.get());
         }
         return ret;
     }

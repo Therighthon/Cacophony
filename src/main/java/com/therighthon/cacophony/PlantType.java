@@ -1,28 +1,35 @@
 package com.therighthon.cacophony;
 
 import java.util.List;
+import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.Block;
 
+import net.dries007.tfc.common.blocks.TFCBlocks;
 import net.dries007.tfc.common.blocks.plant.Plant;
 
 public enum PlantType
 {
-    TALL_GRASS(List.of(Plant.BEACHGRASS, Plant.BLUEGRASS, Plant.BROMEGRASS, Plant.PAMPAS_GRASS, Plant.FOUNTAIN_GRASS, Plant.ORCHARD_GRASS, Plant.RYEGRASS, Plant.SCUTCH_GRASS, Plant.TIMOTHY_GRASS, Plant.RADDIA_GRASS, Plant.TALL_FESCUE_GRASS, Plant.SWITCHGRASS)),
-    FRESH_EMERGENT_PLANTS(List.of(Plant.ARROWHEAD, Plant.BUR_REED, Plant.CATTAIL, Plant.MARIGOLD, Plant.PHRAGMITE, Plant.PICKERELWEED, Plant.WATER_TARO)),
-    FRESH_FLOATING_PLANTS(List.of(Plant.WATER_LILY, Plant.LOTUS, Plant.GREEN_ALGAE, Plant.DUCKWEED, Plant.PISTIA, Plant.WATER_CANNA)),
-    CACTI(List.of(Plant.BARREL_CACTUS, Plant.SAGUARO_PLANT, Plant.SAGUARO, Plant.SAGUARO_FRUIT)),
-    HALOPHYTE(List.of(Plant.SEA_LAVENDER, Plant.SEA_PALM, Plant.CORDGRASS)),
-    DRY_PLANTS(List.of(Plant.SAGEBRUSH, Plant.YUCCA, Plant.DEAD_BUSH));
+    TALL_GRASS(List.of(plant(Plant.BEACHGRASS), plant(Plant.BLUEGRASS), plant(Plant.BROMEGRASS), plant(Plant.PAMPAS_GRASS), plant(Plant.FOUNTAIN_GRASS), plant(Plant.ORCHARD_GRASS), plant(Plant.RYEGRASS), plant(Plant.SCUTCH_GRASS), plant(Plant.TIMOTHY_GRASS), plant(Plant.RADDIA_GRASS), plant(Plant.TALL_FESCUE_GRASS), plant(Plant.SWITCHGRASS))),
+    FRESH_EMERGENT_PLANTS(List.of(plant(Plant.ARROWHEAD), plant(Plant.BUR_REED), plant(Plant.CATTAIL), plant(Plant.MARIGOLD), plant(Plant.PHRAGMITE), plant(Plant.PICKERELWEED), plant(Plant.WATER_TARO))),
+    FRESH_FLOATING_PLANTS(List.of(plant(Plant.WATER_LILY), plant(Plant.LOTUS), plant(Plant.GREEN_ALGAE), plant(Plant.DUCKWEED), plant(Plant.PISTIA), plant(Plant.WATER_CANNA))),
+    CACTI(List.of(plant(Plant.BARREL_CACTUS), plant(Plant.SAGUARO_PLANT), plant(Plant.SAGUARO), plant(Plant.SAGUARO_FRUIT))),
+    HALOPHYTE(List.of(plant(Plant.SEA_LAVENDER), plant(Plant.SEA_PALM), plant(Plant.CORDGRASS))),
+    DRY_PLANTS(List.of(plant(Plant.SAGEBRUSH), plant(Plant.YUCCA), plant(Plant.DEAD_BUSH)));
 
-    final List<Plant> plants;
+    final List<Holder<Block>> plants;
 
-    PlantType(List<Plant> plants)
+    PlantType(List<Holder<Block>> plants)
     {
         this.plants = plants;
     }
 
-    public List<Plant> getPlants()
+    public List<Holder<Block>> getPlants()
     {
         return this.plants;
+    }
+
+    private static Holder<Block> plant(Plant plant)
+    {
+        return Holder.direct(TFCBlocks.PLANTS.get(plant).get());
     }
 }
